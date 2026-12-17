@@ -22,10 +22,10 @@ def conf_matrix(y_true, y_pred, labels=None, plot=True):
   return tp, fp, fn, tn
 
 def macc(tp, fp, fn, tn):
-  """Calcualte the mean (overall) accuracy"""
   acc = ( tp + tn ) / ( tp + tn + fp + fn )
+  acc_over_change = acc[1:]
   # mean accuracy
-  macc = np.mean(acc)
+  macc = np.mean(acc_over_change)
   return macc
 
 def iou_per_class(tp, fp, fn):
