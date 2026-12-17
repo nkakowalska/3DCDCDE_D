@@ -1,1 +1,1 @@
-from .evaluate import evaluate
+from .evaluate import evaluate, conf_matrix
