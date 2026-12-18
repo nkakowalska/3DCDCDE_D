@@ -46,7 +46,7 @@ def miou_over_change(iou):
   return miou
 
 # Evaluation function
-def evaluate(y_true, y_pred, plot=True, norm=norm):
+def evaluate(y_true, y_pred, plot=True, norm=True):
   """Evaluate the model. 
   
   Parameters
