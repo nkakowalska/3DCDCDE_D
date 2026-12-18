@@ -43,7 +43,7 @@ def miou_over_change(iou):
   return miou
 
 # Evaluation function
-def evaluate(y_true, y_pred, plot=True):
+def evaluate(y_true, y_pred, plot=True, norm=True):
   """Evaluate the model. 
   
   Parameters
@@ -58,7 +58,7 @@ def evaluate(y_true, y_pred, plot=True):
   y_true = np.asarray(y_true)
   y_pred = np.asarray(y_pred)
   stats = {}
-  tp, fp, fn, tn = conf_matrix(y_true, y_pred, labels=None, plot=plot)
+  tp, fp, fn, tn = conf_matrix(y_true, y_pred, labels=None, plot=plot, norm=norm)
   m_acc = macc(tp, fp, fn, tn)
   iou = iou_per_class(tp, fp, fn)
   miou = miou_over_change(iou)
