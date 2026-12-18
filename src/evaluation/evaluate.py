@@ -4,7 +4,7 @@ from sklearn.metrics import confusion_matrix
 from sklearn.metrics import ConfusionMatrixDisplay
 
 # helper functions for the evaluate function:
-def conf_matrix(y_true, y_pred, labels=None, plot=True):
+def conf_matrix(y_true, y_pred, labels=None, plot=True, norm=True):
   """Getting the true positive, false positive, false negative
   and true negative values from the confusion matrix."""
   if labels is None:
@@ -12,7 +12,7 @@ def conf_matrix(y_true, y_pred, labels=None, plot=True):
   cm = confusion_matrix(y_true.flatten(), y_pred.flatten(), labels=labels)
   # Display the confusion matrix
   if plot:
-    ConfusionMatrixDisplay(cm).plot()
+    ConfusionMatrixDisplay.from_predictions(y_true.flatten(), y_pred.flatten(), normalize=norm).plot()
     plt.show()
   # accuracy per class
   tp = np.diag(cm)
