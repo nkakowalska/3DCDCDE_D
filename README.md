@@ -13,7 +13,7 @@ Then the evaluate() function calculates the mIoU, IoU per class and accuracy.
 The Random Forest baseline is presented in the notebook section.
 
 
-## Credits and licence
+### Credits and licence
 
 MIT. 
 Files adapted from IdeGelis
