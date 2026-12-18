@@ -13,9 +13,9 @@ def conf_matrix(y_true, y_pred, labels=None, plot=True, norm=True):
   # Display the confusion matrix
   if plot:
     if norm:
-      ConfusionMatrixDisplay.from_predictions(y_true.flatten(), y_pred.flatten(), normalize="all").plot()
+      ConfusionMatrixDisplay.from_predictions(y_true.flatten(), y_pred.flatten(), normalize="all")
     else:
-      ConfusionMatrixDisplay.from_predictions(y_true.flatten(), y_pred.flatten()).plot()
+      ConfusionMatrixDisplay.from_predictions(y_true.flatten(), y_pred.flatten())
     plt.show()
   # accuracy per class
   tp = np.diag(cm)
