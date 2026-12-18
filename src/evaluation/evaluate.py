@@ -4,7 +4,7 @@ from sklearn.metrics import confusion_matrix
 from sklearn.metrics import ConfusionMatrixDisplay
 
 # helper functions for the evaluate function:
-def conf_matrix(y_true, y_pred, labels=None, plot=True, norm="true"):
+def conf_matrix(y_true, y_pred, labels=None, plot=True):
   """Getting the true positive, false positive, false negative
   and true negative values from the confusion matrix."""
   if labels is None:
@@ -12,7 +12,7 @@ def conf_matrix(y_true, y_pred, labels=None, plot=True, norm="true"):
   cm = confusion_matrix(y_true.flatten(), y_pred.flatten(), labels=labels)
   # Display the confusion matrix
   if plot:
-    ConfusionMatrixDisplay.from_predictions(y_true.flatten(), y_pred.flatten(), normalize=norm).plot()
+    ConfusionMatrixDisplay.from_predictions(y_true.flatten(), y_pred.flatten(), normalize="true").plot()
     plt.show()
   # accuracy per class
   tp = np.diag(cm)
@@ -43,7 +43,7 @@ def miou_over_change(iou):
   return miou
 
 # Evaluation function
-def evaluate(y_true, y_pred, plot=True, norm="true"):
+def evaluate(y_true, y_pred, plot=True):
   """Evaluate the model. 
   
   Parameters
@@ -58,7 +58,7 @@ def evaluate(y_true, y_pred, plot=True, norm="true"):
   y_true = np.asarray(y_true)
   y_pred = np.asarray(y_pred)
   stats = {}
-  tp, fp, fn, tn = conf_matrix(y_true, y_pred, labels=None, plot=plot, norm=norm)
+  tp, fp, fn, tn = conf_matrix(y_true, y_pred, labels=None, plot=plot)
   m_acc = macc(tp, fp, fn, tn)
   iou = iou_per_class(tp, fp, fn)
   miou = miou_over_change(iou)
